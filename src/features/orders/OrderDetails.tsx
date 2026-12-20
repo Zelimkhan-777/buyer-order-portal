@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { errorMessage } from '../../api/client'
 import { formatDate } from '../../lib/format'
 import type { Order, OrderStage } from '../../types/order'
 import { DeleteOrderDialog } from './DeleteOrderDialog'
@@ -15,19 +16,35 @@ interface OrderDetailsProps {
   order: Order
   demoStage: OrderStage
   onStageChange: (stage: OrderStage) => void
-  onDelete?: () => void
+  onDelete?: () => Promise<void>
 }
 
 export function OrderDetails({ order, demoStage, onStageChange, onDelete }: OrderDetailsProps) {
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
   const presentation = getOrderPresentation(order, demoStage)
+
+  async function confirmDelete() {
+    if (!onDelete || deleting) return
+    setDeleting(true)
+    setDeleteError(null)
+    try {
+      await onDelete()
+      setDeleteOpen(false)
+    } catch (error) {
+      setDeleteError(errorMessage(error))
+    } finally {
+      setDeleting(false)
+    }
+  }
 
   return (
     <div className="detail-column">
       <div className="detail-heading">
         <div>
           <p className="eyebrow">
-            {order.isCreatedLocally ? 'Новая заявка' : 'Демонстрационная заявка'}
+            {order.isUserCreated ? 'Новая заявка' : 'Демонстрационная заявка'}
           </p>
           <h2>Заявка № {order.id}</h2>
           <p>
@@ -36,21 +53,24 @@ export function OrderDetails({ order, demoStage, onStageChange, onDelete }: Orde
           </p>
         </div>
         <div className="detail-actions">
-          <span className={`status-pill ${order.isCreatedLocally ? 'status-received' : ''}`}>
-            {order.isCreatedLocally ? 'Получена' : 'В работе'}
+          <span className={`status-pill ${order.isUserCreated ? 'status-received' : ''}`}>
+            {order.isUserCreated ? 'Получена' : 'В работе'}
           </span>
           {onDelete && (
             <button
               className="delete-order-button"
               type="button"
-              onClick={() => setDeleteOpen(true)}
+              onClick={() => {
+                setDeleteError(null)
+                setDeleteOpen(true)
+              }}
             >
               Удалить заявку
             </button>
           )}
         </div>
       </div>
-      {!order.isCreatedLocally && <DemoStageControl stage={demoStage} onChange={onStageChange} />}
+      {!order.isUserCreated && <DemoStageControl stage={demoStage} onChange={onStageChange} />}
       <div className="detail-layout">
         <div className="detail-main">
           <OrderStatus
@@ -75,11 +95,10 @@ export function OrderDetails({ order, demoStage, onStageChange, onDelete }: Orde
       {deleteOpen && (
         <DeleteOrderDialog
           orderId={order.id}
+          deleting={deleting}
+          error={deleteError}
           onCancel={() => setDeleteOpen(false)}
-          onConfirm={() => {
-            setDeleteOpen(false)
-            onDelete?.()
-          }}
+          onConfirm={() => void confirmDelete()}
         />
       )}
     </div>

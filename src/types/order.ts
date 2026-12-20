@@ -38,5 +38,5 @@ export interface Order {
   items: OrderItem[]
   invoice: Invoice | null
   paymentStatus: 'unpaid' | 'paid'
-  isCreatedLocally: boolean
+  isUserCreated: boolean
 }

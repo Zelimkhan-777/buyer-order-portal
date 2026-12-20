@@ -5,9 +5,18 @@ interface BasketProps {
   quantities: Record<number, number>
   onRemove: (id: number) => void
   onSubmit: () => void
+  submitting: boolean
+  submitError: string | null
 }
 
-export function Basket({ selected, quantities, onRemove, onSubmit }: BasketProps) {
+export function Basket({
+  selected,
+  quantities,
+  onRemove,
+  onSubmit,
+  submitting,
+  submitError,
+}: BasketProps) {
   return (
     <aside className="basket card" aria-label="Состав новой заявки">
       <div className="card-title-row">
@@ -40,15 +49,20 @@ export function Basket({ selected, quantities, onRemove, onSubmit }: BasketProps
       )}
       <div className="basket-bottom">
         <p>Цены пока не указаны: мы сообщим их после подбора товаров поставщиков.</p>
+        {submitError && (
+          <p className="action-error" role="alert">
+            {submitError}
+          </p>
+        )}
         <button
           className="button button-primary"
           type="button"
-          disabled={!selected.length}
+          disabled={!selected.length || submitting}
           onClick={onSubmit}
         >
-          Отправить заявку
+          {submitting ? 'Отправляем…' : 'Отправить заявку'}
         </button>
-        <small>Демо: заявка сохранится только в этом браузере.</small>
+        <small>Демо: заявка сохранится на локальном сервере.</small>
       </div>
     </aside>
   )

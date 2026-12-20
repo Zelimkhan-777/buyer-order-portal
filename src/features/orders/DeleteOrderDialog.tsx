@@ -2,11 +2,19 @@ import { useEffect, useRef } from 'react'
 
 interface DeleteOrderDialogProps {
   orderId: string
+  deleting: boolean
+  error: string | null
   onCancel: () => void
   onConfirm: () => void
 }
 
-export function DeleteOrderDialog({ orderId, onCancel, onConfirm }: DeleteOrderDialogProps) {
+export function DeleteOrderDialog({
+  orderId,
+  deleting,
+  error,
+  onCancel,
+  onConfirm,
+}: DeleteOrderDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -23,18 +31,36 @@ export function DeleteOrderDialog({ orderId, onCancel, onConfirm }: DeleteOrderD
       className="delete-dialog"
       aria-labelledby="delete-dialog-title"
       aria-describedby="delete-dialog-description"
-      onCancel={onCancel}
+      onCancel={(event) => {
+        if (deleting) event.preventDefault()
+        else onCancel()
+      }}
     >
       <h2 id="delete-dialog-title">Удалить заявку № {orderId}?</h2>
       <p id="delete-dialog-description">
-        Заявка будет удалена из этого браузера. Вернуть её после удаления не получится.
+        Заявка будет удалена с демо-сервера. Вернуть её после удаления не получится.
       </p>
+      {error && (
+        <p className="action-error" role="alert">
+          {error}
+        </p>
+      )}
       <div className="delete-dialog-actions">
-        <button className="button button-outline" type="button" onClick={onCancel}>
+        <button
+          className="button button-outline"
+          type="button"
+          onClick={onCancel}
+          disabled={deleting}
+        >
           Отмена
         </button>
-        <button className="button button-danger" type="button" onClick={onConfirm}>
-          Удалить заявку
+        <button
+          className="button button-danger"
+          type="button"
+          onClick={onConfirm}
+          disabled={deleting}
+        >
+          {deleting ? 'Удаляем…' : 'Удалить заявку'}
         </button>
       </div>
     </dialog>

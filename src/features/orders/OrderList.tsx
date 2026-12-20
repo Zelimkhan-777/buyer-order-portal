@@ -22,15 +22,13 @@ export function OrderList({ orders, selectedId }: OrderListProps) {
           >
             <span className="order-list-number">№ {order.id}</span>
             <span className="order-list-status">
-              {order.isCreatedLocally ? 'Получена · ждёт обработки' : 'Подбираем товары'}
+              {order.isUserCreated ? 'Получена · ждёт обработки' : 'Подбираем товары'}
             </span>
             <span className="order-list-meta">{order.items.length} позиций</span>
           </Link>
         ))}
       </div>
-      <p className="order-list-footnote">
-        Новые заявки сохраняются в этом браузере для демонстрации сценария.
-      </p>
+      <p className="order-list-footnote">Новые заявки сохраняются на локальном демо-сервере.</p>
     </aside>
   )
 }

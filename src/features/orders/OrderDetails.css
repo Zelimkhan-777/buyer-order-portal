@@ -396,6 +396,10 @@
   color: #a0aab3;
   line-height: 1.5;
 }
+.delete-dialog .action-error {
+  font-size: 13px;
+  margin: 0 0 18px;
+}
 @media (max-width: 1180px) {
   .detail-layout {
     grid-template-columns: minmax(0, 1fr) 245px;

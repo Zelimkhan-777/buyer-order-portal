@@ -1,6 +1,8 @@
-import { catalog } from '../../data/orders'
-
-export type CatalogProduct = (typeof catalog)[number]
+export interface CatalogProduct {
+  id: number
+  name: string
+  unit: string
+}
 export const categories = ['Все товары', 'Трубы', 'Фитинги', 'Клапаны'] as const
 export type Category = (typeof categories)[number]
 

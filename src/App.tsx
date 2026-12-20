@@ -7,10 +7,10 @@ import { useOrders } from './hooks/useOrders'
 
 function App() {
   const navigate = useNavigate()
-  const { orders, createOrder, deleteOrder } = useOrders()
+  const { orders, loading, loadError, reload, createOrder, deleteOrder } = useOrders()
 
-  function submitOrder(items: Parameters<typeof createOrder>[0]) {
-    const id = createOrder(items)
+  async function submitOrder(items: Parameters<typeof createOrder>[0]) {
+    const id = await createOrder(items)
     navigate(`/orders/${id}`)
   }
 
@@ -22,11 +22,27 @@ function App() {
           <Route path="/" element={<Navigate to="/orders/853933" replace />} />
           <Route
             path="/orders"
-            element={<OrdersPage orders={orders} onDeleteOrder={deleteOrder} />}
+            element={
+              <OrdersPage
+                orders={orders}
+                loading={loading}
+                loadError={loadError}
+                onRetry={reload}
+                onDeleteOrder={deleteOrder}
+              />
+            }
           />
           <Route
             path="/orders/:orderId"
-            element={<OrdersPage orders={orders} onDeleteOrder={deleteOrder} />}
+            element={
+              <OrdersPage
+                orders={orders}
+                loading={loading}
+                loadError={loadError}
+                onRetry={reload}
+                onDeleteOrder={deleteOrder}
+              />
+            }
           />
           <Route path="/catalog" element={<CatalogPage onSubmit={submitOrder} />} />
           <Route path="*" element={<Navigate to="/orders/853933" replace />} />

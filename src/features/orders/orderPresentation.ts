@@ -23,20 +23,20 @@ function itemForStage(item: OrderItem, stage: OrderStage, isLocal: boolean): Ord
 }
 
 export function getOrderPresentation(order: Order, stage: OrderStage) {
-  const items = order.items.map((item) => itemForStage(item, stage, order.isCreatedLocally))
+  const items = order.items.map((item) => itemForStage(item, stage, order.isUserCreated))
   const matchedCount = items.filter((item) => item.status === 'matched').length
   const amount = items.reduce((sum, item) => sum + (item.lineTotalKopecks ?? 0), 0)
   const currentIndex = stages.findIndex((entry) => entry.key === stage)
-  const invoiceReady = !order.isCreatedLocally && stage === 'invoice'
+  const invoiceReady = !order.isUserCreated && stage === 'invoice'
   const heading =
-    order.isCreatedLocally || stage === 'received'
+    order.isUserCreated || stage === 'received'
       ? 'Заявка получена'
       : stage === 'matching'
         ? 'Подбираем товары'
         : stage === 'partial'
           ? 'Предложения готовы не для всех товаров'
           : 'Подбираем последнюю позицию'
-  const description = order.isCreatedLocally
+  const description = order.isUserCreated
     ? 'Мы получили вашу заявку. Далее сотрудники подберут товары поставщиков и подготовят предложение. Сейчас от вас ничего не требуется.'
     : stage === 'received'
       ? 'Заявка зарегистрирована. Подбор товаров начнётся следующим этапом. Сейчас от вас ничего не требуется.'

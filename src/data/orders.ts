@@ -8,11 +8,5 @@ export const seedOrder: Order = {
   items: rawOrder.items as OrderItem[],
   invoice: rawOrder.invoice,
   paymentStatus: 'unpaid',
-  isCreatedLocally: false,
+  isUserCreated: false,
 }
-
-export const catalog = seedOrder.items.map(({ id, clientName, unit }) => ({
-  id,
-  name: clientName,
-  unit,
-}))

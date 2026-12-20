@@ -27,9 +27,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Require public API URL
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+        run: test -n "$VITE_API_BASE_URL"
       - run: npm run lint && npm run build
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
