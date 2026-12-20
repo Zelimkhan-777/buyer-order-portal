@@ -66,7 +66,11 @@ export function Basket({
         >
           {submitting ? 'Отправляем…' : 'Отправить заявку'}
         </button>
-        <small>Демо: заявка сохранится на локальном сервере.</small>
+        <small>
+          {import.meta.env.VITE_DEMO_STORAGE === 'local'
+            ? 'Демо: заявка сохранится в этом браузере.'
+            : 'Демо: заявка сохранится на локальном сервере.'}
+        </small>
       </div>
     </aside>
   )

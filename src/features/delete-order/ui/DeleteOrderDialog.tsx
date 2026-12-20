@@ -39,7 +39,7 @@ export function DeleteOrderDialog({
     >
       <h2 id="delete-dialog-title">Удалить заявку № {orderId}?</h2>
       <p id="delete-dialog-description">
-        Заявка будет удалена с демо-сервера. Вернуть её после удаления не получится.
+        Заявка будет удалена из демо-кабинета. Вернуть её после удаления не получится.
       </p>
       {error && (
         <p className="action-error" role="alert">

@@ -29,7 +29,11 @@ export function OrderList({ orders, selectedId }: OrderListProps) {
           </Link>
         ))}
       </div>
-      <p className="order-list-footnote">Новые заявки сохраняются на локальном демо-сервере.</p>
+      <p className="order-list-footnote">
+        {import.meta.env.VITE_DEMO_STORAGE === 'local'
+          ? 'Новые заявки сохраняются в этом браузере.'
+          : 'Новые заявки сохраняются на локальном демо-сервере.'}
+      </p>
     </aside>
   )
 }
