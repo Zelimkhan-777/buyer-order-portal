@@ -247,7 +247,7 @@
 }
 .items-table td {
   border-bottom: 1px solid #edf2f6;
-  padding: 17px 7px;
+  padding: 14px 7px;
   vertical-align: top;
   font-size: 13px;
   line-height: 1.55;
@@ -263,7 +263,6 @@
   width: 49%;
 }
 .item-name strong {
-  text-wrap: pretty;
   display: block;
   font-weight: 800;
   color: #24415c;
@@ -272,6 +271,60 @@
   display: block;
   color: #8195a7;
   margin-top: 5px;
+}
+.item-name strong,
+.item-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-name-details summary {
+  position: relative;
+  padding-right: 18px;
+  list-style: none;
+  cursor: pointer;
+}
+.item-name-details summary::-webkit-details-marker {
+  display: none;
+}
+.item-name-details summary::after {
+  content: '⌄';
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: #8ba0b4;
+  font-size: 15px;
+  line-height: 1;
+}
+.item-name-details[open] summary::after {
+  transform: rotate(180deg);
+}
+.item-name-details summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.item-name-full {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: #f4f8fc;
+  border-radius: 8px;
+  white-space: normal;
+}
+.item-name-full dt {
+  font-size: 11px;
+  font-weight: 800;
+  color: #7f95a8;
+}
+.item-name-full dd {
+  margin: 3px 0 9px;
+  color: #304e67;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.item-name-full dd:last-child {
+  margin-bottom: 0;
 }
 .item-name .pending-text,
 .pending-text {

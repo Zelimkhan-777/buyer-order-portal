@@ -1,5 +1,6 @@
 import type { OrderItem } from '@/entities/order'
 import { formatRubles } from '@/shared/lib'
+import { OrderItemName } from './OrderItemName'
 
 interface OrderItemsTableProps {
   items: OrderItem[]
@@ -44,14 +45,7 @@ function OrderItemRow({ item, index }: { item: OrderItem; index: number }) {
   return (
     <tr>
       <td className="row-index">{String(index + 1).padStart(2, '0')}</td>
-      <td className="item-name">
-        <strong>{item.clientName}</strong>
-        {item.supplierName ? (
-          <span>Предложение: {item.supplierName}</span>
-        ) : (
-          <span className="pending-text">Предложение подбирается</span>
-        )}
-      </td>
+      <OrderItemName item={item} />
       <td className="number-cell">
         {item.quantity} {item.unit}
       </td>
