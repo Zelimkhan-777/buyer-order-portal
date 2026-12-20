@@ -187,22 +187,16 @@
   display: none;
 }
 .step.done:after {
-  background: var(--blue);
+  background: #111;
 }
 .step-marker {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 24px;
   height: 24px;
-  background: #e8eff6;
-  border-radius: 50%;
+  color: #111;
   margin-bottom: 10px;
-}
-.step.done .step-marker {
-  background: var(--blue);
-}
-.step.current .step-marker {
-  background: white;
-  border: 6px solid var(--blue);
 }
 .step b {
   display: block;
@@ -295,9 +289,7 @@
   position: absolute;
   right: 0;
   top: 0;
-  color: #4a86b9;
-  background: #eaf3fb;
-  border-radius: 6px;
+  color: #111;
   padding: 3px;
   box-sizing: content-box;
   transition: transform 0.15s ease;

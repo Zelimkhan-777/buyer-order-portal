@@ -26,8 +26,8 @@ export function OrderItemName({ item }: { item: OrderItem }) {
             {summary}
             <ChevronDown
               className="item-name-chevron"
-              size={22}
-              strokeWidth={2.25}
+              size={24}
+              strokeWidth={2.5}
               aria-hidden="true"
             />
           </summary>
