@@ -42,5 +42,13 @@ export function useOrders() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
     return order.id
   }
-  return { orders, createOrder }
+  function deleteOrder(id: string) {
+    if (!createdOrders.some((order) => order.id === id && order.isCreatedLocally)) return false
+    const next = createdOrders.filter((order) => order.id !== id)
+    setCreatedOrders(next)
+    writeOrders(next)
+    return true
+  }
+
+  return { orders, createOrder, deleteOrder }
 }

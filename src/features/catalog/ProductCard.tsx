@@ -1,4 +1,4 @@
-import { categoryOf, type CatalogProduct } from './catalogModel'
+import { categoryOf, photoForProduct, type CatalogProduct } from './catalogModel'
 
 interface ProductCardProps {
   product: CatalogProduct
@@ -6,14 +6,19 @@ interface ProductCardProps {
   onQuantityChange: (quantity: number) => void
 }
 
-const symbols = { Трубы: '◯', Фитинги: '✳', Клапаны: '◇' }
-
 export function ProductCard({ product, quantity, onQuantityChange }: ProductCardProps) {
   const category = categoryOf(product.id)
   return (
     <article className="product-card card">
-      <div className="product-art" aria-hidden="true">
-        <span>{symbols[category]}</span>
+      <div className="product-art">
+        <img
+          src={photoForProduct(product.id)}
+          alt=""
+          width="720"
+          height="720"
+          loading={product.id > 2 ? 'lazy' : 'eager'}
+          decoding="async"
+        />
       </div>
       <div className="product-info">
         <span className="product-category">{category}</span>

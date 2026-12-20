@@ -8,6 +8,55 @@
   gap: 16px;
   margin: 0 0 20px;
 }
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.delete-order-button {
+  border: 0;
+  background: transparent;
+  color: #b14d4d;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 0;
+}
+.delete-order-button:hover {
+  text-decoration: underline;
+}
+.delete-dialog {
+  width: min(420px, calc(100vw - 32px));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 27px;
+  box-shadow: 0 24px 70px rgba(13, 35, 57, 0.22);
+  color: var(--ink);
+}
+.delete-dialog::backdrop {
+  background: rgba(15, 35, 54, 0.48);
+}
+.delete-dialog h2 {
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+.delete-dialog p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 0 0 22px;
+}
+.delete-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.button-danger {
+  background: #bb4f4f;
+  color: #fff;
+}
+.button-danger:hover {
+  background: #9e3b3b;
+}
 .eyebrow {
   font-size: 10px;
   letter-spacing: 0.13em;
@@ -388,13 +437,16 @@
   }
 }
 @media (max-width: 530px) {
+  .detail-heading {
+    flex-wrap: wrap;
+  }
   .detail-aside {
     grid-template-columns: 1fr;
   }
   .detail-heading h2 {
     font-size: 22px;
   }
-  .status-card {
+  .card.status-card {
     display: block;
   }
   .progress-block {

@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { formatDate } from '../../lib/format'
 import type { Order, OrderStage } from '../../types/order'
+import { DeleteOrderDialog } from './DeleteOrderDialog'
 import { DemoStageControl } from './DemoStageControl'
 import { OrderItemsTable } from './OrderItemsTable'
 import { OrderStatus } from './OrderStatus'
@@ -13,9 +15,11 @@ interface OrderDetailsProps {
   order: Order
   demoStage: OrderStage
   onStageChange: (stage: OrderStage) => void
+  onDelete?: () => void
 }
 
-export function OrderDetails({ order, demoStage, onStageChange }: OrderDetailsProps) {
+export function OrderDetails({ order, demoStage, onStageChange, onDelete }: OrderDetailsProps) {
+  const [deleteOpen, setDeleteOpen] = useState(false)
   const presentation = getOrderPresentation(order, demoStage)
 
   return (
@@ -31,9 +35,20 @@ export function OrderDetails({ order, demoStage, onStageChange }: OrderDetailsPr
             {order.createdAt ? ` · ${formatDate(order.createdAt)}` : ''}
           </p>
         </div>
-        <span className={`status-pill ${order.isCreatedLocally ? 'status-received' : ''}`}>
-          {order.isCreatedLocally ? 'Получена' : 'В работе'}
-        </span>
+        <div className="detail-actions">
+          <span className={`status-pill ${order.isCreatedLocally ? 'status-received' : ''}`}>
+            {order.isCreatedLocally ? 'Получена' : 'В работе'}
+          </span>
+          {onDelete && (
+            <button
+              className="delete-order-button"
+              type="button"
+              onClick={() => setDeleteOpen(true)}
+            >
+              Удалить заявку
+            </button>
+          )}
+        </div>
       </div>
       {!order.isCreatedLocally && <DemoStageControl stage={demoStage} onChange={onStageChange} />}
       <div className="detail-layout">
@@ -57,6 +72,16 @@ export function OrderDetails({ order, demoStage, onStageChange }: OrderDetailsPr
           <PayerDetails payer={order.payer} />
         </aside>
       </div>
+      {deleteOpen && (
+        <DeleteOrderDialog
+          orderId={order.id}
+          onCancel={() => setDeleteOpen(false)}
+          onConfirm={() => {
+            setDeleteOpen(false)
+            onDelete?.()
+          }}
+        />
+      )}
     </div>
   )
 }

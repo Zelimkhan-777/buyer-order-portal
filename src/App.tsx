@@ -7,7 +7,7 @@ import { useOrders } from './hooks/useOrders'
 
 function App() {
   const navigate = useNavigate()
-  const { orders, createOrder } = useOrders()
+  const { orders, createOrder, deleteOrder } = useOrders()
 
   function submitOrder(items: Parameters<typeof createOrder>[0]) {
     const id = createOrder(items)
@@ -20,8 +20,14 @@ function App() {
       <main className="page-container">
         <Routes>
           <Route path="/" element={<Navigate to="/orders/853933" replace />} />
-          <Route path="/orders" element={<OrdersPage orders={orders} />} />
-          <Route path="/orders/:orderId" element={<OrdersPage orders={orders} />} />
+          <Route
+            path="/orders"
+            element={<OrdersPage orders={orders} onDeleteOrder={deleteOrder} />}
+          />
+          <Route
+            path="/orders/:orderId"
+            element={<OrdersPage orders={orders} onDeleteOrder={deleteOrder} />}
+          />
           <Route path="/catalog" element={<CatalogPage onSubmit={submitOrder} />} />
           <Route path="*" element={<Navigate to="/orders/853933" replace />} />
         </Routes>

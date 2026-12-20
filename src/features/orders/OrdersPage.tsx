@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router'
+import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import type { Order, OrderStage } from '../../types/order'
 import { OrderDetails } from './OrderDetails'
 import { OrderList } from './OrderList'
@@ -7,13 +7,20 @@ import './OrdersPage.css'
 
 interface OrdersPageProps {
   orders: Order[]
+  onDeleteOrder: (id: string) => boolean
 }
 
-export function OrdersPage({ orders }: OrdersPageProps) {
+export function OrdersPage({ orders, onDeleteOrder }: OrdersPageProps) {
   const [demoStage, setDemoStage] = useState<OrderStage>('invoice')
   const { orderId } = useParams()
+  const navigate = useNavigate()
   const selectedOrder = orders.find((order) => order.id === (orderId ?? '853933'))
   if (!selectedOrder) return <Navigate to="/orders/853933" replace />
+
+  function deleteSelectedOrder() {
+    if (selectedOrder && onDeleteOrder(selectedOrder.id))
+      navigate('/orders/853933', { replace: true })
+  }
 
   return (
     <>
@@ -35,6 +42,7 @@ export function OrdersPage({ orders }: OrdersPageProps) {
           order={selectedOrder}
           demoStage={selectedOrder.isCreatedLocally ? 'received' : demoStage}
           onStageChange={setDemoStage}
+          onDelete={selectedOrder.isCreatedLocally ? deleteSelectedOrder : undefined}
         />
       </div>
     </>
