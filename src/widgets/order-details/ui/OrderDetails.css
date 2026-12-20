@@ -382,6 +382,9 @@
 .payment-status strong {
   color: #ad7138;
 }
+.payment-status strong.payment-paid {
+  color: #247a4b;
+}
 .payer-card > strong {
   font-size: 14px;
 }

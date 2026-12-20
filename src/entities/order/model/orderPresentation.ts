@@ -27,7 +27,11 @@ export function getOrderPresentation(order: Order, stage: OrderStage) {
   const matchedCount = items.filter((item) => item.status === 'matched').length
   const amount = items.reduce((sum, item) => sum + (item.lineTotalKopecks ?? 0), 0)
   const currentIndex = stages.findIndex((entry) => entry.key === stage)
-  const invoiceReady = !order.isUserCreated && stage === 'invoice'
+  const invoiceReady =
+    !order.isUserCreated &&
+    stage === 'invoice' &&
+    order.invoice?.isTraining === true &&
+    order.invoice.url === '/materials/invoice-demo.pdf'
   const heading =
     order.isUserCreated || stage === 'received'
       ? 'Заявка получена'

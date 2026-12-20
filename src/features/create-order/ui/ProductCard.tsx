@@ -41,6 +41,8 @@ export function ProductCard({ product, quantity, onQuantityChange }: ProductCard
               type="number"
               min="1"
               max="999"
+              step="1"
+              inputMode="numeric"
               aria-label={`Количество: ${product.name}`}
               value={quantity}
               onChange={(event) => onQuantityChange(Number(event.target.value))}

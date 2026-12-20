@@ -29,7 +29,9 @@ export function OrderSummary({ order, matchedCount, amount, invoiceReady }: Orde
       )}
       <div className="payment-status">
         <span>Оплата</span>
-        <strong>Не оплачено</strong>
+        <strong className={order.paymentStatus === 'paid' ? 'payment-paid' : undefined}>
+          {order.paymentStatus === 'paid' ? 'Оплачено' : 'Не оплачено'}
+        </strong>
       </div>
     </section>
   )

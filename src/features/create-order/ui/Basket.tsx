@@ -19,7 +19,10 @@ export function Basket({
   submitError,
 }: BasketProps) {
   return (
-    <aside className={`basket card${selected.length ? '' : ' basket--empty'}`} aria-label="Состав новой заявки">
+    <aside
+      className={`basket card${selected.length ? '' : ' basket--empty'}`}
+      aria-label="Состав новой заявки"
+    >
       <div className="card-title-row">
         <h2>Ваша заявка</h2>
         <span className="count-badge">{selected.length}</span>

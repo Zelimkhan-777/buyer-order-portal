@@ -1,4 +1,4 @@
-import { postOrder, seedOrder, type Order } from '@/entities/order'
+import { postOrder, type Order } from '@/entities/order'
 
 export interface RequestedItem {
   catalogId: number
@@ -6,27 +6,17 @@ export interface RequestedItem {
 }
 
 export function submitNewOrder(items: RequestedItem[]): Promise<Order> {
-  const order: Order = {
-    id: `NEW-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
-    createdAt: new Date().toISOString(),
-    payer: seedOrder.payer,
-    items: items.map(({ catalogId, quantity }) => {
-      const source = seedOrder.items.find((item) => item.id === catalogId)
-      if (!source) throw new Error('Позиция каталога не найдена')
-      return {
-        ...source,
-        quantity,
-        supplierName: null,
-        supplierSku: null,
-        unitPriceKopecks: null,
-        lineTotalKopecks: null,
-        shippingEta: null,
-        status: 'pending' as const,
-      }
-    }),
-    invoice: null,
-    paymentStatus: 'unpaid',
-    isUserCreated: true,
+  if (
+    items.length === 0 ||
+    items.some(
+      ({ catalogId, quantity }) =>
+        !Number.isSafeInteger(catalogId) ||
+        !Number.isSafeInteger(quantity) ||
+        quantity < 1 ||
+        quantity > 999,
+    )
+  ) {
+    throw new Error('Укажите целое количество от 1 до 999 для каждого товара.')
   }
-  return postOrder(order)
+  return postOrder(items.map(({ catalogId, quantity }) => ({ id: catalogId, quantity })))
 }

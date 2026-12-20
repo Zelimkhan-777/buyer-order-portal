@@ -1,16 +1,6 @@
 import { apiRequest } from '@/shared/api'
 import type { Order } from '../model/types'
-
-function isOrder(value: unknown): value is Order {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'id' in value &&
-    typeof value.id === 'string' &&
-    'items' in value &&
-    Array.isArray(value.items)
-  )
-}
+import { isOrder } from './validateOrder'
 
 export async function fetchOrders(signal?: AbortSignal): Promise<Order[]> {
   const data = await apiRequest<unknown>('/orders', { signal })
@@ -20,10 +10,10 @@ export async function fetchOrders(signal?: AbortSignal): Promise<Order[]> {
   return data
 }
 
-export async function postOrder(order: Order): Promise<Order> {
+export async function postOrder(items: { id: number; quantity: number }[]): Promise<Order> {
   const data = await apiRequest<unknown>('/orders', {
     method: 'POST',
-    body: JSON.stringify(order),
+    body: JSON.stringify({ items }),
   })
   if (!isOrder(data)) throw new Error('Сервер не подтвердил создание заявки.')
   return data
