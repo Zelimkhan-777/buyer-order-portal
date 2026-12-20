@@ -79,8 +79,30 @@
   .basket {
     position: static;
     order: -1;
+    padding: 18px;
   }
   .basket-empty {
-    min-height: 70px;
+    display: block;
+    min-height: 0;
+    text-align: left;
+    font-size: 14px;
+  }
+  .basket-empty span {
+    display: none;
+  }
+  .basket-empty p {
+    max-width: none;
+    margin: 8px 0 0;
+  }
+  .basket--empty .basket-bottom {
+    display: none;
+  }
+  .basket-list li,
+  .basket-list li b {
+    font-size: 14px;
+  }
+  .basket-bottom p,
+  .basket-bottom small {
+    font-size: 13px;
   }
 }

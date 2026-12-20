@@ -32,7 +32,7 @@
   margin: 5px 0 6px;
 }
 .product-info p {
-  font-size: 12px;
+  font-size: 13px;
   color: #90a0ae;
   line-height: 1.5;
   margin: 0;
@@ -46,13 +46,13 @@
   gap: 10px;
 }
 .product-footer > span {
-  font-size: 12px;
+  font-size: 13px;
   color: #8da0b0;
 }
 .product-footer .button {
-  min-height: 34px;
+  min-height: 44px;
   padding: 8px 11px;
-  font-size: 12px;
+  font-size: 13px;
 }
 .quantity-control {
   display: flex;
@@ -60,13 +60,13 @@
   border: 1px solid #bfd8ed;
   border-radius: 8px;
   overflow: hidden;
-  height: 34px;
+  height: 44px;
 }
 .quantity-control button {
   border: 0;
   background: #f2f8fe;
   color: #1d6cad;
-  width: 30px;
+  width: 44px;
   height: 100%;
   font-size: 19px;
 }
@@ -74,7 +74,7 @@
   width: 38px;
   border: 0;
   text-align: center;
-  font-size: 13px;
+  font-size: 16px;
   appearance: textfield;
 }
 .quantity-control input::-webkit-outer-spin-button,

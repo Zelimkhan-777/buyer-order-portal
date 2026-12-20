@@ -22,7 +22,7 @@ export function CatalogFilters({
           type="search"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Название или диаметр товара"
+          placeholder="Например, DN110"
         />
       </label>
       <div className="category-tabs" role="group" aria-label="Категория">

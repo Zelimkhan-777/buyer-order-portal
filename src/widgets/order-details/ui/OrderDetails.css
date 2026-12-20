@@ -84,8 +84,9 @@
   color: #6b849a;
   padding: 8px 10px;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
+  min-height: 40px;
 }
 .demo-buttons button.active {
   background: #e9f4ff;
@@ -420,7 +421,10 @@
 }
 @media (max-width: 1180px) {
   .detail-layout {
-    grid-template-columns: minmax(0, 1fr) 245px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .detail-aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .demo-control {
     align-items: flex-start;
@@ -431,12 +435,6 @@
   }
 }
 @media (max-width: 700px) {
-  .detail-layout {
-    grid-template-columns: 1fr;
-  }
-  .detail-aside {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .status-card {
     padding: 21px;
   }
@@ -444,10 +442,10 @@
     padding: 19px 16px;
   }
   .step b {
-    font-size: 12px;
+    font-size: 13px;
   }
   .step small {
-    font-size: 11px;
+    font-size: 12px;
   }
   .items-card {
     padding: 18px;

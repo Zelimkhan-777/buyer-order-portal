@@ -12,6 +12,7 @@ dist
 dist-ssr
 db.json
 *.local
+/work/
 
 # Editor directories and files
 .vscode/*

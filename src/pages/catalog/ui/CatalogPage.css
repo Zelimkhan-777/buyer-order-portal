@@ -38,7 +38,7 @@
   border: 1px solid #d9e5ee;
   border-radius: 9px;
   padding: 12px 14px;
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
 }
 .search-label input:focus {
@@ -54,8 +54,9 @@
   border-radius: 100px;
   background: #fff;
   color: #6b849a;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
+  min-height: 44px;
   padding: 8px 13px;
 }
 .category-tabs button.active {
