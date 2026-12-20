@@ -10,9 +10,9 @@ export function OrderItemName({ item }: { item: OrderItem }) {
     <>
       <strong>{clientName}</strong>
       {supplierName ? (
-        <span>Подобрано: {supplierName}</span>
+        <span>Товар поставщика: {supplierName}</span>
       ) : (
-        <span className="pending-text">Предложение подбирается</span>
+        <span className="pending-text">Ищем товар у поставщика</span>
       )}
     </>
   )
@@ -23,11 +23,11 @@ export function OrderItemName({ item }: { item: OrderItem }) {
         <details className="item-name-details">
           <summary title="Полные названия товаров">{summary}</summary>
           <dl className="item-name-full">
-            <dt>Запрошено</dt>
+            <dt>В заявке</dt>
             <dd>{item.clientName}</dd>
             {item.supplierName && (
               <>
-                <dt>Предложено</dt>
+                <dt>Товар поставщика</dt>
                 <dd>{item.supplierName}</dd>
               </>
             )}

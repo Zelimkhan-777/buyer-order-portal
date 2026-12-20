@@ -220,11 +220,6 @@
 }
 .items-card h3 {
   font-size: 18px;
-  margin: 0 0 5px;
-}
-.items-card .card-title-row p {
-  font-size: 13px;
-  color: #8b9aaa;
   margin: 0;
 }
 .items-count {
