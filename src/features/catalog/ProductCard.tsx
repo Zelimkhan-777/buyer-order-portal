@@ -1,0 +1,62 @@
+import { categoryOf, type CatalogProduct } from './catalogModel'
+
+interface ProductCardProps {
+  product: CatalogProduct
+  quantity: number
+  onQuantityChange: (quantity: number) => void
+}
+
+const symbols = { Трубы: '◯', Фитинги: '✳', Клапаны: '◇' }
+
+export function ProductCard({ product, quantity, onQuantityChange }: ProductCardProps) {
+  const category = categoryOf(product.id)
+  return (
+    <article className="product-card card">
+      <div className="product-art" aria-hidden="true">
+        <span>{symbols[category]}</span>
+      </div>
+      <div className="product-info">
+        <span className="product-category">{category}</span>
+        <h3>{product.name}</h3>
+        <p>Цена и срок появятся после подбора поставщика.</p>
+      </div>
+      <div className="product-footer">
+        <span>Ед. изм.: {product.unit}</span>
+        {quantity ? (
+          <div className="quantity-control">
+            <button
+              type="button"
+              aria-label={`Уменьшить количество: ${product.name}`}
+              onClick={() => onQuantityChange(quantity - 1)}
+            >
+              −
+            </button>
+            <input
+              type="number"
+              min="1"
+              max="999"
+              aria-label={`Количество: ${product.name}`}
+              value={quantity}
+              onChange={(event) => onQuantityChange(Number(event.target.value))}
+            />
+            <button
+              type="button"
+              aria-label={`Увеличить количество: ${product.name}`}
+              onClick={() => onQuantityChange(quantity + 1)}
+            >
+              +
+            </button>
+          </div>
+        ) : (
+          <button
+            className="button button-outline"
+            type="button"
+            onClick={() => onQuantityChange(1)}
+          >
+            Добавить
+          </button>
+        )}
+      </div>
+    </article>
+  )
+}

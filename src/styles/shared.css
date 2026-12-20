@@ -1,0 +1,248 @@
+:root {
+  --blue: #2f78c4;
+  --blue-dark: #1d5e9f;
+  --ink: #152e46;
+  --muted: #75899b;
+  --line: #e4ebf2;
+  --surface: #fff;
+  --soft: #f4f7fa;
+  --radius: 15px;
+  --shadow: 0 6px 26px rgba(28, 66, 103, 0.045);
+}
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 1380px;
+  margin: auto;
+  padding: 0 32px;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  text-decoration: none;
+  color: #153a61;
+  white-space: nowrap;
+}
+.brand span {
+  color: var(--blue);
+}
+.main-nav {
+  display: flex;
+  gap: 28px;
+  align-self: stretch;
+}
+.main-nav a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #8091a1;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 4px 0;
+}
+.main-nav a.nav-active {
+  color: #1b578f;
+  border-bottom-color: var(--blue);
+}
+.account {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #e8f2fd;
+  color: #276db0;
+  border-radius: 50%;
+  font-size: 11px;
+}
+.page-container {
+  width: min(100%, 1380px);
+  margin: 0 auto;
+  padding: 42px 32px 80px;
+  flex: 1;
+}
+.page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.breadcrumb {
+  font-size: 11px;
+  color: #8da0b2;
+  margin-bottom: 17px;
+}
+.page-heading h1 {
+  font-size: 34px;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  margin: 0 0 7px;
+}
+.heading-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+.button {
+  border: 0;
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 12px 17px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.button-primary {
+  background: var(--blue);
+  color: #fff;
+}
+.button-primary:hover:not(:disabled) {
+  background: var(--blue-dark);
+}
+.button-primary:disabled {
+  opacity: 0.5;
+}
+.button-outline {
+  background: #fff;
+  border: 1px solid #c9dcee;
+  color: #2067aa;
+}
+.button-outline:hover {
+  background: #f1f7fe;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.card-title-row h2 {
+  font-size: 15px;
+  margin: 0;
+}
+.count-badge {
+  border-radius: 50px;
+  background: #edf3f9;
+  padding: 5px 9px;
+  color: #5e7890;
+  font-size: 10px;
+  font-weight: 800;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 32px;
+  color: #9aaaba;
+  font-size: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+@media (max-width: 1180px) {
+  .layout {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+}
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .header-inner {
+    padding: 0 16px;
+    min-height: 66px;
+    gap: 20px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .main-nav {
+    gap: 10px;
+  }
+  .main-nav a {
+    font-size: 11px;
+  }
+  .account-name {
+    display: none;
+  }
+  .page-container {
+    padding: 25px 16px 60px;
+  }
+  .page-heading {
+    display: block;
+    margin-bottom: 23px;
+  }
+  .page-heading h1 {
+    font-size: 28px;
+  }
+  .page-heading > .button {
+    margin-top: 18px;
+  }
+  .site-footer {
+    padding: 20px 16px;
+  }
+}
+@media (max-width: 530px) {
+  .site-footer {
+    display: block;
+  }
+  .site-footer span {
+    display: block;
+    margin-top: 5px;
+  }
+}
+@media (max-width: 600px) {
+  .table-scroll {
+    overflow: visible;
+  }
+}
