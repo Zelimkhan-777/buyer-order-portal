@@ -1,0 +1,86 @@
+.basket {
+  padding: 22px;
+  position: sticky;
+  top: 20px;
+}
+.basket-empty {
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #9aabba;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.basket-empty span {
+  font-size: 33px;
+  color: #c0d0dd;
+}
+.basket-empty p {
+  max-width: 180px;
+  margin: 6px auto;
+}
+.basket-list {
+  list-style: none;
+  padding: 0;
+  margin: 17px 0 23px;
+}
+.basket-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: start;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.basket-list li span {
+  overflow-wrap: anywhere;
+}
+.basket-list li b {
+  font-size: 12px;
+  color: #426f91;
+  white-space: nowrap;
+}
+.basket-list li button {
+  border: 0;
+  background: transparent;
+  color: #9db1c1;
+  font-size: 19px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.basket-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.basket-bottom p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8fa1af;
+}
+.basket-bottom .button {
+  width: 100%;
+  margin: 5px 0 9px;
+}
+.basket-bottom small {
+  display: block;
+  color: #a1aeb9;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.basket-bottom .action-error {
+  font-size: 13px;
+  margin: 8px 0;
+}
+@media (max-width: 920px) {
+  .basket {
+    position: static;
+    order: -1;
+  }
+  .basket-empty {
+    min-height: 70px;
+  }
+}

@@ -5,7 +5,9 @@ const root = new URL('../', import.meta.url)
 const database = new URL('db.json', root)
 
 if (!existsSync(database) || process.argv.includes('--reset')) {
-  const raw = JSON.parse(readFileSync(new URL('src/data/seed-order.json', root), 'utf8'))
+  const raw = JSON.parse(
+    readFileSync(new URL('src/entities/order/model/seed-order.json', root), 'utf8'),
+  )
   const order = {
     id: raw.number,
     payer: raw.payer,

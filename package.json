@@ -10,7 +10,7 @@
     "db:ensure": "node scripts/ensure-db.mjs",
     "db:reset": "node scripts/ensure-db.mjs --reset",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint && node scripts/check-architecture.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "vite preview"

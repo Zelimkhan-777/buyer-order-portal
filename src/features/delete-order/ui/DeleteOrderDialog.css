@@ -1,0 +1,37 @@
+.delete-dialog {
+  width: min(420px, calc(100vw - 32px));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 27px;
+  box-shadow: 0 24px 70px rgba(13, 35, 57, 0.22);
+  color: var(--ink);
+}
+.delete-dialog::backdrop {
+  background: rgba(15, 35, 54, 0.48);
+}
+.delete-dialog h2 {
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+.delete-dialog p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0 0 22px;
+}
+.delete-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.button-danger {
+  background: #bb4f4f;
+  color: #fff;
+}
+.button-danger:hover {
+  background: #9e3b3b;
+}
+.delete-dialog .action-error {
+  font-size: 13px;
+  margin: 0 0 18px;
+}
