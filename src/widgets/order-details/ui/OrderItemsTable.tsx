@@ -11,7 +11,10 @@ export function OrderItemsTable({ items, matchedCount }: OrderItemsTableProps) {
   return (
     <section className="items-card card">
       <div className="card-title-row">
-        <h3>Товары в заявке</h3>
+        <div>
+          <h3>Товары в заявке</h3>
+          <p>Вторая строка показывает результат подбора.</p>
+        </div>
         <span className="items-count">
           {items.length} позиций · {matchedCount} подобраны
         </span>

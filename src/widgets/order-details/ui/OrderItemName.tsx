@@ -1,4 +1,5 @@
 import type { OrderItem } from '@/entities/order'
+import { ChevronDown } from 'lucide-react'
 import { compactProductName } from '../lib/compactProductName'
 
 export function OrderItemName({ item }: { item: OrderItem }) {
@@ -10,9 +11,9 @@ export function OrderItemName({ item }: { item: OrderItem }) {
     <>
       <strong>{clientName}</strong>
       {supplierName ? (
-        <span>Товар поставщика: {supplierName}</span>
+        <span>Подобрали: {supplierName}</span>
       ) : (
-        <span className="pending-text">Ищем товар у поставщика</span>
+        <span className="pending-text">Пока подбираем вариант</span>
       )}
     </>
   )
@@ -21,13 +22,21 @@ export function OrderItemName({ item }: { item: OrderItem }) {
     <td className="item-name">
       {hasFullNames ? (
         <details className="item-name-details">
-          <summary title="Полные названия товаров">{summary}</summary>
+          <summary title="Полные названия товаров">
+            {summary}
+            <ChevronDown
+              className="item-name-chevron"
+              size={22}
+              strokeWidth={2.25}
+              aria-hidden="true"
+            />
+          </summary>
           <dl className="item-name-full">
             <dt>В заявке</dt>
             <dd>{item.clientName}</dd>
             {item.supplierName && (
               <>
-                <dt>Товар поставщика</dt>
+                <dt>Подобранный вариант</dt>
                 <dd>{item.supplierName}</dd>
               </>
             )}

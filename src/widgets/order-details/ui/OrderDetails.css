@@ -220,6 +220,11 @@
 }
 .items-card h3 {
   font-size: 18px;
+  margin: 0 0 5px;
+}
+.items-card .card-title-row p {
+  font-size: 13px;
+  color: #8b9aaa;
   margin: 0;
 }
 .items-count {
@@ -275,23 +280,25 @@
 }
 .item-name-details summary {
   position: relative;
-  padding-right: 18px;
+  padding-right: 30px;
   list-style: none;
   cursor: pointer;
 }
 .item-name-details summary::-webkit-details-marker {
   display: none;
 }
-.item-name-details summary::after {
-  content: '⌄';
+.item-name-chevron {
   position: absolute;
   right: 0;
   top: 0;
-  color: #8ba0b4;
-  font-size: 15px;
-  line-height: 1;
+  color: #4a86b9;
+  background: #eaf3fb;
+  border-radius: 6px;
+  padding: 3px;
+  box-sizing: content-box;
+  transition: transform 0.15s ease;
 }
-.item-name-details[open] summary::after {
+.item-name-details[open] .item-name-chevron {
   transform: rotate(180deg);
 }
 .item-name-details summary:focus-visible {
