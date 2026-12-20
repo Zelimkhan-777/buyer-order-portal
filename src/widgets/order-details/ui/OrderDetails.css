@@ -422,7 +422,7 @@
   color: #a0aab3;
   line-height: 1.5;
 }
-@media (max-width: 1180px) {
+@media (max-width: 1300px) {
   .detail-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -487,7 +487,7 @@
     margin-top: 9px;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .steps-card {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

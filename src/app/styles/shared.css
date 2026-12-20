@@ -281,7 +281,7 @@
     grid-template-columns: 180px minmax(0, 1fr);
   }
 }
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
   .layout {
     grid-template-columns: 1fr;
   }
@@ -374,7 +374,7 @@
     margin-top: 5px;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .table-scroll {
     overflow: visible;
   }
