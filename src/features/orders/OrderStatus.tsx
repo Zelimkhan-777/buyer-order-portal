@@ -10,7 +10,9 @@ export function OrderStatus({ matchedCount, totalCount, heading, description }: 
     <section className="status-card card" aria-labelledby="status-title">
       <div>
         <span className="blue-pill">
-          {matchedCount === 0 ? 'Ожидает подбора' : `${matchedCount} из ${totalCount} подобраны`}
+          {matchedCount === 0
+            ? 'Предложений пока нет'
+            : `${matchedCount} из ${totalCount} подобраны`}
         </span>
         <h3 id="status-title">{heading}</h3>
         <p>{description}</p>

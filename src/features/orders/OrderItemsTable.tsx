@@ -66,7 +66,7 @@ function OrderItemRow({ item, index }: { item: OrderItem; index: number }) {
       </td>
       <td className="total-cell">
         {item.lineTotalKopecks == null ? (
-          <strong className="pending-text">Ожидает подбора</strong>
+          <strong className="pending-text">Сумма уточняется</strong>
         ) : (
           <strong>{formatRubles(item.lineTotalKopecks)}</strong>
         )}
