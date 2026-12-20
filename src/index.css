@@ -1,5 +1,7 @@
 :root {
-  font-family: Manrope, Inter, Arial, sans-serif;
+  font-family: 'Manrope Variable', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
   color: #142a40;
   background: #f4f7fa;
   font-synthesis: none;

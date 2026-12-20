@@ -27,20 +27,20 @@
   background: #f5f9fd;
 }
 .order-list-number {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   color: #1b3d5a;
 }
 .order-list-status {
-  font-size: 11px;
+  font-size: 13px;
   color: #4c7294;
 }
 .order-list-meta {
-  font-size: 10px;
+  font-size: 12px;
   color: #91a1af;
 }
 .order-list-footnote {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
   color: #9aa8b5;
   margin: 20px 20px 0;

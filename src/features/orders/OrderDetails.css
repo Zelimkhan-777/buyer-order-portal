@@ -17,7 +17,7 @@
   border: 0;
   background: transparent;
   color: #b14d4d;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   padding: 8px 0;
 }
@@ -36,12 +36,12 @@
   background: rgba(15, 35, 54, 0.48);
 }
 .delete-dialog h2 {
-  font-size: 19px;
+  font-size: 21px;
   margin: 0 0 10px;
 }
 .delete-dialog p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.65;
   margin: 0 0 22px;
 }
@@ -58,7 +58,7 @@
   background: #9e3b3b;
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   font-weight: 800;
@@ -66,12 +66,12 @@
   margin: 0 0 10px;
 }
 .detail-heading h2 {
-  font-size: 26px;
+  font-size: 29px;
   letter-spacing: -0.045em;
   margin: 0 0 5px;
 }
 .detail-heading p:last-child {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
 }
@@ -80,7 +80,7 @@
   color: #2672b8;
   border-radius: 99px;
   padding: 8px 11px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -97,12 +97,12 @@
   margin-bottom: 18px;
 }
 .demo-control strong {
-  font-size: 11px;
+  font-size: 13px;
   display: block;
   margin-bottom: 4px;
 }
 .demo-control span {
-  font-size: 10px;
+  font-size: 12px;
   color: #8a9cac;
 }
 .demo-buttons {
@@ -117,7 +117,7 @@
   color: #6b849a;
   padding: 8px 10px;
   border-radius: 7px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 .demo-buttons button.active {
@@ -154,17 +154,17 @@
   color: #2876ba;
   padding: 7px 10px;
   border-radius: 100px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 .status-card h3 {
-  font-size: 20px;
+  font-size: 22px;
   letter-spacing: -0.03em;
   margin: 12px 0 8px;
 }
 .status-card p {
   color: #74899c;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.65;
   max-width: 500px;
   margin: 0;
@@ -173,12 +173,12 @@
   flex: 0 0 150px;
 }
 .progress-block strong {
-  font-size: 22px;
+  font-size: 24px;
   letter-spacing: -0.04em;
 }
 .progress-block small {
   color: #97a7b5;
-  font-size: 10px;
+  font-size: 12px;
 }
 .progress-track {
   height: 7px;
@@ -236,13 +236,13 @@
 .step b {
   display: block;
   color: #26435e;
-  font-size: 11px;
+  font-size: 13px;
   margin-bottom: 2px;
 }
 .step small {
   display: block;
   color: #96a5b4;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 .items-card {
@@ -252,16 +252,16 @@
   margin-bottom: 18px;
 }
 .items-card h3 {
-  font-size: 16px;
+  font-size: 18px;
   margin: 0 0 5px;
 }
 .items-card .card-title-row p {
-  font-size: 11px;
+  font-size: 13px;
   color: #8b9aaa;
   margin: 0;
 }
 .items-count {
-  font-size: 10px;
+  font-size: 12px;
   color: #8b9cac;
   white-space: nowrap;
 }
@@ -275,14 +275,14 @@
   border-bottom: 1px solid var(--line);
   padding: 12px 7px;
   color: #8499ac;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 .items-table td {
   border-bottom: 1px solid #edf2f6;
   padding: 17px 7px;
   vertical-align: top;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .items-table tr:last-child td {
@@ -296,6 +296,7 @@
   width: 49%;
 }
 .item-name strong {
+  text-wrap: pretty;
   display: block;
   font-weight: 800;
   color: #24415c;
@@ -324,7 +325,7 @@
   display: block;
 }
 .total-cell span {
-  font-size: 10px;
+  font-size: 12px;
   color: #8496a7;
   margin-top: 5px;
 }
@@ -336,13 +337,13 @@
   padding: 24px;
 }
 .summary-amount {
-  font-size: 25px;
+  font-size: 28px;
   letter-spacing: -0.06em;
   font-weight: 800;
   margin-bottom: 7px;
 }
 .summary-copy {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.65;
   color: #8294a4;
   margin-bottom: 16px;
@@ -352,7 +353,7 @@
   margin-bottom: 8px;
 }
 .invoice-note {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
   color: #91a1b0;
   margin: 0 0 18px;
@@ -363,14 +364,14 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 10px;
+  font-size: 12px;
   color: #8295a6;
 }
 .payment-status strong {
   color: #ad7138;
 }
 .payer-card > strong {
-  font-size: 12px;
+  font-size: 14px;
 }
 .payer-card dl {
   border-top: 1px solid var(--line);
@@ -382,7 +383,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 5px 0;
-  font-size: 10px;
+  font-size: 12px;
 }
 .payer-card dt {
   color: #91a1af;
@@ -397,7 +398,7 @@
   border-top: 1px solid var(--line);
   padding-top: 13px;
   margin: 13px 0 0;
-  font-size: 10px;
+  font-size: 12px;
   color: #a0aab3;
   line-height: 1.5;
 }
@@ -427,10 +428,10 @@
     padding: 19px 16px;
   }
   .step b {
-    font-size: 10px;
+    font-size: 12px;
   }
   .step small {
-    font-size: 9px;
+    font-size: 11px;
   }
   .items-card {
     padding: 18px;
@@ -444,7 +445,7 @@
     grid-template-columns: 1fr;
   }
   .detail-heading h2 {
-    font-size: 22px;
+    font-size: 24px;
   }
   .card.status-card {
     display: block;
@@ -500,7 +501,7 @@
   .items-table td {
     border: 0;
     padding: 5px 0;
-    font-size: 12px;
+    font-size: 14px;
   }
   .items-table .row-index {
     position: absolute;
@@ -521,7 +522,7 @@
   .items-table .number-cell:before {
     display: block;
     color: #91a1af;
-    font-size: 10px;
+    font-size: 12px;
     margin-bottom: 3px;
   }
   .items-table .number-cell:nth-child(3):before {
@@ -539,7 +540,7 @@
     content: 'Сумма и отгрузка';
     display: block;
     color: #91a1af;
-    font-size: 10px;
+    font-size: 12px;
     margin-bottom: 3px;
   }
 }
