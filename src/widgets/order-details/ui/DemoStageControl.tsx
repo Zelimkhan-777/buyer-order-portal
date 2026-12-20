@@ -10,14 +10,15 @@ export function DemoStageControl({ stage, onChange }: DemoStageControlProps) {
     <div className="demo-control card">
       <div>
         <strong>Просмотр состояний</strong>
-        <span>Переключите этап, чтобы увидеть, как меняется кабинет покупателя.</span>
+        <span>Выберите этап, чтобы посмотреть изменения.</span>
       </div>
-      <div className="demo-buttons">
+      <div className="demo-buttons" role="group" aria-label="Состояние заявки">
         {stages.map((entry) => (
           <button
             type="button"
             key={entry.key}
             className={stage === entry.key ? 'active' : ''}
+            aria-pressed={stage === entry.key}
             onClick={() => onChange(entry.key)}
           >
             {entry.title}

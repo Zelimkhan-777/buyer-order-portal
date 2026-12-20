@@ -64,13 +64,14 @@
   margin-bottom: 18px;
 }
 .demo-control strong {
-  font-size: 13px;
+  font-size: 14px;
   display: block;
   margin-bottom: 4px;
 }
 .demo-control span {
-  font-size: 12px;
+  font-size: 13px;
   color: #8a9cac;
+  line-height: 1.5;
 }
 .demo-buttons {
   display: flex;
@@ -84,9 +85,11 @@
   color: #6b849a;
   padding: 8px 10px;
   border-radius: 7px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  min-height: 40px;
+  min-height: 44px;
+  line-height: 1.35;
+  text-align: center;
 }
 .demo-buttons button.active {
   background: #e9f4ff;
@@ -209,8 +212,8 @@
 }
 .step small {
   display: block;
-  color: #96a5b4;
-  font-size: 12px;
+  color: #71869a;
+  font-size: 13px;
   line-height: 1.5;
 }
 .items-card {
@@ -431,10 +434,16 @@
     flex-direction: column;
   }
   .demo-buttons {
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
   }
 }
 @media (max-width: 700px) {
+  .demo-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .status-card {
     padding: 21px;
   }
@@ -443,9 +452,6 @@
   }
   .step b {
     font-size: 13px;
-  }
-  .step small {
-    font-size: 12px;
   }
   .items-card {
     padding: 18px;
